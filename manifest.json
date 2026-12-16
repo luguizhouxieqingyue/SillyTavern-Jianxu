@@ -1,0 +1,14 @@
+{
+  "display_name": "简序 · 菜单整理",
+  "loading_order": 160,
+  "dependencies": [],
+  "js": "index.js",
+  "author": "luguizhouxieqingyue",
+  "version": "1.4.0",
+  "auto_update": false,
+  "hooks": {
+    "enable": "onEnable",
+    "disable": "onDisable"
+  },
+  "css": "style.css"
+}
