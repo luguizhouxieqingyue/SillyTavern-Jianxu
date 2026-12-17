@@ -71,3 +71,8 @@
 #jianxu-panel button.jx-switch[hidden]{display:none!important}
 [data-jx-stack] [data-jx-contents] > [data-jx-sort]{min-width:0!important;max-width:100%!important;box-sizing:border-box;flex:0 0 auto!important}
 
+
+html[data-jx-hide-slider-tip] #ai-config-button #clickSlidersTips,
+html[data-jx-hide-slider-tip] #clickSlidersTips,
+html[data-jx-hide-slider-tip] #clickSlidersTips ~ a.topRightInset[href*="/usage/common-settings/"],
+html[data-jx-hide-slider-tip] #ai-config-button a.topRightInset:has(> [name="samplerHelpButton"]){display:none!important}

@@ -29,7 +29,7 @@ function mountJianxu(win, css='',frame=null){
  wandEntry.id='jianxu-wand-entry';wandEntry.tabIndex=0;wandEntry.setAttribute('role','button');
  wandEntry.append(el('i','extensionsMenuExtensionButton fa-solid fa-sliders'),el('span','','简序 · 菜单整理'));
  const dialog=el('dialog');dialog.id='jianxu-panel';dialog.setAttribute('aria-label','简序 · 菜单整理');
- dialog.innerHTML='<header><strong>简序</strong><span>菜单整理</span><button data-cmd="close" aria-label="关闭">完成</button></header><nav></nav><button class="jx-switch" role="switch" aria-checked="false" type="button" data-cmd="wandEntry" hidden><span>在魔法棒显示简序入口</span><i aria-hidden="true"></i></button><button class="jx-switch" role="switch" aria-checked="true" type="button" data-cmd="extras" hidden><span>隐藏已弃用的扩展 API</span><i aria-hidden="true"></i></button><div class="jx-tools"><input type="search" placeholder="搜索当前区域" aria-label="搜索当前区域"><button data-cmd="filter">已隐藏</button></div><small role="status"></small><section></section><footer><button data-cmd="refresh">重新识别</button><button data-cmd="restore">全部显示</button><button data-cmd="reset">还原本页</button></footer>';
+ dialog.innerHTML='<header><strong>简序</strong><span>菜单整理</span><button data-cmd="close" aria-label="关闭">完成</button></header><nav></nav><button class="jx-switch" role="switch" aria-checked="false" type="button" data-cmd="wandEntry" hidden><span>在魔法棒显示简序入口</span><i aria-hidden="true"></i></button><button class="jx-switch" role="switch" aria-checked="true" type="button" data-cmd="extras" hidden><span>隐藏已弃用的扩展 API</span><i aria-hidden="true"></i></button><button class="jx-switch" role="switch" aria-checked="true" type="button" data-cmd="sliderTip" hidden><span>隐藏预设页滑块提示和问号</span><i aria-hidden="true"></i></button><div class="jx-tools"><input type="search" placeholder="搜索当前区域" aria-label="搜索当前区域"><button data-cmd="filter">已隐藏</button></div><small role="status"></small><section></section><footer><button data-cmd="refresh">重新识别</button><button data-cmd="restore">全部显示</button><button data-cmd="reset">还原本页</button></footer>';
  d.body.append(dialog);
  const q=s=>dialog.querySelector(s),list=q('section'),search=q('input'),status=q('small');
  let tab='menu',filter=false,groups={},raf=0,dead=false,last='';
@@ -77,6 +77,7 @@ function mountJianxu(win, css='',frame=null){
    const columns=[roots.left,roots.right].filter(Boolean);
    const parent=host?.parentElement;
    if(parent&&parent!==d.body)observer.observe(parent,{childList:true});
+   if(conf.hideSliderTip!==false)mark(d.documentElement,'data-jx-hide-slider-tip');
    if(conf.hideExtras!==false)extras();
    if(columns.length===2&&parent&&parent!==d.body&&columns.every(c=>c.parentElement===parent)){
      // Flatten only the layout boxes. Original parents, listeners and plugin selectors stay intact.
@@ -191,6 +192,9 @@ function mountJianxu(win, css='',frame=null){
    if(!force&&last===sig)return;last=sig;
    const sw=q('.jx-switch');sw.hidden=tab!=='wand';sw.setAttribute('aria-checked',String(conf.showWand===true));
    const extra=q('[data-cmd=extras]');extra.hidden=tab!=='extensions';extra.setAttribute('aria-checked',String(conf.hideExtras!==false));
+   const tip=q('[data-cmd=sliderTip]');
+   tip.hidden=tab!=='top';
+   tip.setAttribute('aria-checked',String(conf.hideSliderTip!==false));
    const scroll=list.scrollTop;
    const nav=q('nav');nav.replaceChildren();
    for(const [id,name]of Object.entries(areas)){
@@ -239,6 +243,7 @@ function mountJianxu(win, css='',frame=null){
    const b=e.target.closest('button');if(!b)return;
    const {cmd,tab:next}=b.dataset;
    if(next){tab=next;filter=false;search.value='';list.scrollTop=0;scan();return}
+   if(cmd==='sliderTip'){conf.hideSliderTip=conf.hideSliderTip===false;commit();return}
    if(cmd==='extras'){conf.hideExtras=conf.hideExtras===false;commit();return}
    if(cmd==='wandEntry'){conf.showWand=conf.showWand!==true;commit();return}
    if(cmd==='close'){dialog.close();return}
